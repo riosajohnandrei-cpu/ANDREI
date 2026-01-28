@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title> Web Layout </title>
+
+<style>
+
+/* Container */
+.container {
+    display: flex;
+    width: 100%;
+}
+
+/* Article */
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: powderblue;
+    min-height: 300px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 30%;
+    background: lightgreen;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.sidebar ul li a:hover {
+    background: lavender;
+}
+
+/* Top Navigation */
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: darkblue;
+}
+
+ul.nav li a {
+    display: block;
+    color: pink;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul.nav li a:hover {
+    background-color: lightblue;
+    color: black;
+}
+
+/* Header */
+header {
+    background-color: orange;
+    padding: 5px;
+    text-align: center;
+    font-size: 35px;
+    color: white;
+}
+
+/* Footer */
+footer {
+    background-color: yellow;
+    padding: 5px;
+    text-align: center;
+    color: white;
+}
+
+/* Clearfix */
+section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h2> SDIHS </h2>
+    <h3 style="font-size: 18px;"> Santo Domingo Integrated High School </h3>
+</header>
+
+<!-- TOP NAVIGATION -->
+<ul class="nav">
+    <li> <a href="http://127.0.0.1:20389/main/0/storage/emulated/0/PORTFOLIO.html"> Home </a> </li>
+    <li> <a href="http://127.0.0.1:20389/main/0/storage/emulated/0/1ST%20QUARTER.html"> First Quarter </a> </li>
+    <li> <a href="http://127.0.0.1:20389/main/0/storage/emulated/0/2ND%20QUARTER.html"> Second Quarter </a> </li>
+    <li> <a href="https://www.facebook.com/share/1848GT32E4/"> About </a> </li>
+</ul>
+
+<section>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+        <ul>
+            <li> <a href="#" onclick="loadContent('home')"> School Profile </a> </li>
+            <li> <a href="#" onclick="loadContent('shs')"> SHS </a> </li>
+            <li> <a href="#" onclick="loadContent('jhs')"> JHS </a> </li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <article id="content">
+        <h1> School Profile </h1>
+        <p>
+            Santo Domingo Integrated High School was founded in 1971. <br>
+            It is located at Barangay Santo Domingo, City of Santa Rosa, Laguna.
+        </p>
+    </article>
+
+</div>
+
+</section>
+
+<footer>
+    <p> © Forth Year Students Batch 2025-2026</p>
+</footer>
+
+<script>
+
+function loadContent(section) {
+
+    const content = document.getElementById('content');
+
+    if (section === 'home') {
+        content.innerHTML = `
+            <h2> School Profile </h2>
+            <h3> Mission </h3>
+            <p>
+                To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education where:
+
+Students learn in a child-friendly, gender-sensitive, safe, and motivating environment.
+Teachers facilitate learning and constantly nurture every learner.
+Administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning to happen.
+Family, community, and other stakeholders are actively engaged and share responsibility for developing life-long learners.
+            </p>
+        `;
+    }
+
+    else if (section === 'shs') {
+        content.innerHTML = `
+            <h2> SHS </h2>
+            <p> ??? </p>
+        `;
+    }
+
+    else if (section === 'jhs') {
+        content.innerHTML = `
+            <h2> JHS </h2>
+            <p><b>Hologram members:</b><br><a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1Az46dnH3m-kRFlWItnc94ExVplDC0GNn&h=AT3YCJ6q0AERRUYSifplTGMzlVHGPNmrx2Pug1MGvpRSILjja1x6eOSiu-YbYtjbqAUhbDhp-nOiQvRGtNIOwn37pVf8tSGSoACdqORSdRsicTVV4lGFcNx5zIUlZpI&log_join_id=6f41bbc6-60a1-48ea-a12d-bb22aa5b4ab9"><Riosa, John Andrei><br>
+Rodriguez, Jhon Rhuan<br>
+Velasco, Kurt Jaspher<br>
+De Leon, Eli Jane<br>
+Epino, Aya<br>
+Gose, Luiza<br>
+Lopernis, Rhiann<br>
+Melegrito, Jeanelle<br>
+Paralejas, Louie Angel<br> </p>
+        `;
+    }
+}
+
+</script>
+
+</body>
+</html>
